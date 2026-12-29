@@ -13,3 +13,7 @@ Thumbs.db
 # Python caches from the skills' scripts
 __pycache__/
 *.pyc
+
+# Agents
+.kilo
+.commandcode
