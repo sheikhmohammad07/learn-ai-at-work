@@ -1,6 +1,6 @@
 # Checker report: step check of step-01-what-ai-actually-is
 
-Made by `the work-checker skill (scripts/check.py)` on 2026-12-29 18:31. It is a fixed set of rules, with no AI in it: the same files always give the same report. Don't edit this file; run the checker again instead.
+Made by `the work-checker skill (scripts/check.py)` on 2026-12-30 08:07. It is a fixed set of rules, with no AI in it: the same files always give the same report. Don't edit this file; run the checker again instead.
 
 **Inputs:** `step-01-what-ai-actually-is\README.md`: its What you will make list; every Markdown file in `step-01-what-ai-actually-is`
 
@@ -39,7 +39,12 @@ None found. The checker found nothing to look into; you still make the decisions
 
 | Report | Unedited? |
 | --- | --- |
+| `step-01-what-ai-actually-is\work\c001-by-status-check.md` | yes |
+| `step-01-what-ai-actually-is\work\c001-credit-limit-check.md` | yes |
 | `step-01-what-ai-actually-is\work\c001-total-check.md` | yes |
+| `step-01-what-ai-actually-is\work\inspect-field-notes.md` | yes |
+| `step-01-what-ai-actually-is\work\inspect-model-choices.md` | yes |
+| `step-01-what-ai-actually-is\work\selftest.md` | yes |
 | `step-01-what-ai-actually-is\work\step-check.md` | yes |
 
-Seal (lets `stepcheck` confirm this report is unedited): faab91dd8dd6ca93
+Seal (lets `stepcheck` confirm this report is unedited): d21b5e654e6e5c3a

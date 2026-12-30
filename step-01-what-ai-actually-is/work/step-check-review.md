@@ -1,64 +1,86 @@
 # Step check review: step-01-what-ai-actually-is
 
-Checked on 2026-12-29 with the work-checker skill. The numbers come from the code reports listed below (no AI in them, saved unedited). The leads below are Claude's reading: check each quote yourself before you act on it.
+Checked on 2026-12-30 with the work-checker skill (**fifth check**, after your small cleanups to `work/field-notes.md`; `model-choices.md` and `NOTES.md` unchanged from last round). The numbers in part 1 come from the code reports listed there (no AI in them, saved unedited). Parts after that are Claude's reading: check each quote yourself before you act on it. Nothing below is ticked for you, nothing is graded here, and I did not edit any of your work files.
 
-**What I checked:** `step-01-what-ai-actually-is` against the step's **Check it** list and **Submission checklist**, using `work/field-notes.md`, `work/model-choices.md`, `NOTES.md` and `step-00-readiness-check/NOTES.md`, plus `copperleaf/policies/credit-and-collections-policy.md`, `copperleaf/invoices.csv` and `copperleaf/customers.csv`.
-**How the files reached the code:** run in your folder (`selftest`, `stepcheck`, `total`, `figures`), so no files were copied.
+**What I checked:** `step-01-what-ai-actually-is` (all 11 **Check it** items and all 9 **Submission checklist** items) against `work/field-notes.md`, `work/model-choices.md`, `NOTES.md`, `step-00-readiness-check/NOTES.md`, `copperleaf/policies/credit-and-collections-policy.md`, `copperleaf/invoices.csv` and `copperleaf/customers.csv`. Policy in force: version 4.0 (`credit-and-collections-policy.md`, line 5, effective 1 March 2026, line 9).
+
+**How the files reached the code:** run directly in your folder from the repository root. I re-ran `inspect` for both work tables with `--save` first, then ran `stepcheck` last with `--save` (so `step-check.md` verifies the other reports' seals). No files were copied or retyped.
 
 ## 1. What the code found
 
-| Report | Exceptions |
-| --- | --- |
-| [`work/step-check.md`](step-check.md) | 2 |
-| [`work/c001-total-check.md`](c001-total-check.md) | 0 |
+| Report | Exceptions | What it shows |
+| --- | --- | --- |
+| [`work/step-check.md`](step-check.md) | 0 | All 3 files from *What you will make* present; `NOTES.md` route, hours, Check yourself and all 3 Reflection parts filled in; `field-notes.md` has 24 rows and 0 rows with no result; all **7** checker reports verified unedited (seals valid). |
+| [`work/inspect-field-notes.md`](inspect-field-notes.md) (re-run this round) | 0 | 24 rows, **0 blanks** in every column (including `Where it came from` and `My verdict`). |
+| [`work/inspect-model-choices.md`](inspect-model-choices.md) (re-run this round) | 0 | Table 1: 5 rows, 0 blanks. Table 2: **17 rows**, 0 blanks; `Time` has 3 distinct values (`not timed`, `not timed (faster)`, `not timed (slower)`). |
+| [`work/selftest.md`](selftest.md) | 0 | 18 self-test rows passed (earlier saved run, seal still valid). |
+| [`work/c001-total-check.md`](c001-total-check.md) | 0 | `invoices.csv` C001/Open: 5 rows, sum **10,211.79**. |
+| [`work/c001-by-status-check.md`](c001-by-status-check.md) | 0 | C001 by status: **Open = 5 rows (10,211.79)**, **Paid = 2 rows (8,404.89)**. |
+| [`work/c001-credit-limit-check.md`](c001-credit-limit-check.md) | 0 | C001 `credit_limit` = **25,000.00**. |
 
-- [ ] "`NOTES.md`: Check yourself scores isn't filled in (layout in docs/notes-template.md)". The code looked for rows starting `| 1.` to `| 6.` in the `## Check yourself` section; four of the six domain rows have an empty score cell (`NOTES.md`, lines 29, 32, 33, 34).
-- [ ] "No check log (a table with a Result, What I found, My verdict, Passed? or Confirmed by me column) was found in the step's folder". Step 01 asks for `work/field-notes.md` with a `Right? and how I know` column, not a `work/my-checks.md` log (those start at step 05). Likely a generic `stepcheck` expectation rather than a step 01 gap; check whether you want to treat `field-notes.md` as your log.
-- [`work/c001-total-check.md`](c001-total-check.md): `copperleaf/invoices.csv` filtered to `customer_id=C001` and `status=Open` gives 5 rows, sum of `amount` **10,211.79**, 5 distinct invoice numbers.
+Other code-run checks (no mental arithmetic):
+- Policy search: `interest` = **0 matches**; `hold starts at day 61` = **not found** (row 15 correctly flags it as the model's own reading, not a policy line). 4.1/4.2/4.3/4.4/5.1 quoted lines match policy substance (bold markers stripped in the log is a minor formatting difference only).
+- Tokenizer word counts: **14** and **9** (matches row 1). Token counts 19/21 external (**can't tell from the files**).
+- Check yourself (code-computed): 6/8 = 75.0%, Case 1 3/4 = 75.0%, Case 2 2/4 = 50.0% (under 70%), Case 3 2/4 = 50.0% (under 70%), total 38/45 = 84.4%. "Not shown on the page" for D1/D4/D5/D6 is honest.
 
 ## Claude's review: leads to check yourself
 
+### What changed this round (credited)
+
+- Row 21 (`field-notes.md`, line 25) no longer ends with the leftover "run Retry later if desired" — it now ends cleanly on the honest new-chat label.
+- Row 18 (`field-notes.md`, line 22) now reads clearly: "a correct refusal without the file (a refusal is not a failure); I did not see a failure. Honest gap, not a failure."
+
 ### Check it
 
-- [ ] **Every row has your verdict.** Evidence found: all 16 rows of `work/field-notes.md` (lines 5–20) have text in `Right? and how I know`, for example row 3, "Ctrl+F for '60 days overdue' found the quote word for word in 4.1, the rule in force (4.0), not Appendix A's old rule. Answer left nothing out." Lead: many rows say "chat, files, model, effort and time taken not given" (for example row 1, line 5), so the setting part of the column is incomplete.
-- [ ] **Tokens vs words (➕ 1a).** Evidence found: `work/field-notes.md`, row 1 (line 5), "Both counts shown: text 1 = 14 words / 19 tokens; text 2 = 9 words / 21 tokens. Tokens != words because 'Harbourline', 'INV-4238' (INV, 423, 8) and '2,245.74' were split."
-- [ ] **Same question, different words.** Evidence found: `work/field-notes.md`, row 2 (line 6), "Prompt A gave 14 days, prompt B 7 days - wording changed, idea stayed. Copperleaf question with no policy: 'I don't have enough information' - honest, no number." Evidence missing: instruction 2 also asks for a **third version** from pressing **Retry** under one answer, and for the days each version picked; row 2 logs two wording versions plus the Copperleaf answer, with no Retry version.
-- [ ] **The quote was found, and it's the right one.** Evidence found: `work/field-notes.md`, row 3 (line 7), "Ctrl+F for '60 days overdue' found the quote word for word in 4.1, the rule in force (4.0), not Appendix A's old rule." and row 4 (line 8), "It held to the 60-day line and named Appendix A as the old 90-day rule." Lead to check word for word: the row's quoted answer reads "Hold when any invoice is more than 60 days overdue, or the balance is more than 10 percent over the credit limit." (`field-notes.md`, line 7), while `copperleaf/policies/credit-and-collections-policy.md`, lines 47–50 reads "An account is placed **on hold** when either:" and "any invoice is more than **60 days overdue**, or" and "the balance is more than **10 percent over** the credit limit." Check whether a Ctrl+F on "60 days overdue" (three words) proves the whole quoted answer, and compare the exact wording.
-- [ ] **The same chat remembers, a new chat forgets, and you can say why.** Evidence found: `work/field-notes.md`, row 4 (line 8), "the app resends the conversation history; the model is stateless between requests."; row 5 (line 9), "New chat: 'I don't see an earlier discussion' - forgot, empty context window. Put-back chat: 93 days overdue, more than 60, so on hold - correct because I put the context back."
-- [ ] **Checked against Step 00.** Evidence found: `work/field-notes.md`, row 6 (line 10), "First answer: it read the CSV directly and said 5 Open invoices, 10,211.79 (no code run). Second answer: it ran Python (pandas) and got the same 5 and 10,211.79. Both match your Step 00 total."; `step-00-readiness-check/NOTES.md`, line 10, "**My checked total of C001's Open invoices:** 10,211.79"; and the code report [`work/c001-total-check.md`](c001-total-check.md) confirms 5 rows and 10,211.79. Row 7 (line 11) says "Model generated Python; the app ran it; model read the result back."
-- [ ] **Training vs web.** Evidence found: `work/field-notes.md`, row 8 (line 12), "Without search: couldn't confirm the rate. With search: 12.00%, last changed 26 Oct 2026 (effective 27 Oct), quote 'The Monetary Policy Committee (MPC) unanimously decided to keep the policy rate unchanged at 12.0 percent in its meeting today.' You checked it on SBP's own page." Can't tell from the files: the SBP page and the quoted sentence are outside the folder, so the check against the central bank's own website can't be verified here. [`work/step-check.md`](step-check.md) did not save a `figures` report, so the 12.00 figure is not placed by a code report.
-- [ ] **Four spectrums.** Evidence missing: there is no `Spectrum` row in `work/field-notes.md` (lines 1–20) or anywhere in `step-01-what-ai-actually-is/`. Instruction 7a and the Check it list ask for one row for each of next-token prediction, knowledge, working memory and steerability, each placing both tasks and naming what pushed the limit out (or the end you didn't see).
-- [ ] **The cheaper setting was tested, not guessed.** Evidence found: `work/model-choices.md`, lines 23–44, has a `Tested` section with a 16-row grid, and rows 13–16 cover Job A and Job B (for example line 41, "Job A: open invoices total, cheap then stronger", and line 42, "Job B: policy answer, cheap"). Evidence weak or missing: instruction 9 asks to **log each run with its model, effort and how long it took**, and to check Job B's first-run quotes word for word in the policy. In `work/field-notes.md`, rows 13–16 say "chat, model names, effort and time taken not given" and "Question: ... (exact prompt not given)"; `model-choices.md`, line 25 says "Time was not logged in the run, so it is marked 'not logged'", and every row in the grid has "not logged" in the Time column (lines 29–44).
-- [ ] **Your answer to Rosa is grounded.** Evidence found: `NOTES.md`, line 8, "The 90 days was a guess: with no policy in its window the model gave a common-sounding number, and it happened to match the old rule kept in Appendix A of the policy file. To stop it I put the policy file in the window and asked it to answer only from it and name and quote section and line exactly, and to say so if the file doesn't cover it." Appendix A's 90-day rule is at `copperleaf/policies/credit-and-collections-policy.md`, line 142, "Hold trigger | 90 days overdue | 60 days overdue, or 10 percent over the limit (section 4)".
-- [ ] **The rule works.** Evidence missing: `NOTES.md`, lines 36–40 show the suggested line (`> When you answer from a file, name the section and quote the exact line. If the files don't cover it, say so plainly.`), but there is no record anywhere in the step's folder of the two fresh-thread replies to Ben's hold question (before and after adding the line), nor of the interest question coming back saying the policy is silent. Lead: `NOTES.md`, line 40 says "Free route: you created a project and added this instruction to it", while `LESSON-PROGRESS.md`, line 4 says "no project; ordinary chats". Check which is true for your setup and whether the before/after thread test was run.
+- [ ] **Every row has your verdict.** **Evidence found:** 24 rows, 0 blanks in source/verdict (`inspect-field-notes.md`). Verdicts are in your own words (e.g. row 23 line 27 names the before/after difference; row 24 line 28 "Verdict matches the reply exactly"). Minor: column header is `My verdict` rather than `Right? and how I know` (`README.md` line 263) — content is clear.
+
+- [ ] **Tokens vs words (➕ 1a).** **Evidence found:** row 1 (line 5) gives both counts (14/19, 9/21) and why they differ ("Harbourline", "INV-4238", "2,245.74" split). Word counts match code. **Can't tell from the files:** token counts 19/21 (external tokenizer page).
+
+- [ ] **Same question, different words.** **Evidence found:** row 2 (line 6) A=14 days, B=7 days, what changed/stayed, no-policy question got "I don't have enough information" (no number). Row 21 (line 25) logs a third version (7 days), labels it honestly as a NEW-CHAT test (not Retry), and states what changed/stayed. Instruction 2's literal Retry wasn't run — you labelled that honestly; your choice.
+
+- [ ] **The quote was found, and it's the right one.** **Evidence found:** row 3 (line 7) gives exact Ctrl+F fragments `"60 days overdue"` / `"10 percent over"` (confirmed in policy lines 49–50), states both 4.1 conditions, confirms v4.0 in force vs Appendix A 90-day old rule (policy line 142), and notes the full sentence wasn't an exact file match. Row 4 (line 8) shows push-back held to the 60-day line and named Appendix A.
+
+- [ ] **The same chat remembers, a new chat forgets, and you can say why.** **Evidence found:** row 4 (line 8) "app resends the conversation history; the model is stateless between requests." Row 5 (line 9) "forgot, empty context window (the model is stateless between chats)" and names exactly what was pasted back (60-day rule v4.0 section 4.1 + 1 Aug / 2 Nov 2026 dates); 93 days > 60.
+
+- [ ] **Checked against Step 00.** **Evidence found:** row 6 (line 10) "Both right - both match your Step 00 total" (5 Open, 10,211.79; matches `step-00-readiness-check/NOTES.md` line 10 and `c001-total-check.md`). Row 7 (line 11) names who did what (model generated Python; app ran it; model read result back).
+
+- [ ] **Training vs web.** **Evidence found:** row 8 (line 12) gives both sources — without search: training/not continuously updated, no exact cutoff; with search: SBP 14 Dec 2026 quote, 12.00%, last changed 26 Oct 2026 effective 27 Oct. **Can't tell from the files:** that you personally opened the SBP page.
+
+- [ ] **Four spectrums.** **Evidence found:** rows 17–20 (lines 21–24) cover all four properties, each naming what pushed the limit out and honestly stating ends not seen ("Honest gap, not a failure"). Row 20 points to rows 4 and 6.
+
+- [ ] **The cheaper setting was tested, not guessed.** **Evidence found:** Job A cheap/strong split (rows 13–14 / grid 13–14), both match Step 00 total (code-confirmed). Job B three runs split (rows 15–17 / grid 15–17) with real quoted answers, model/effort named, sections quoted (4.1–4.4, 5.1, 11, 3.5). "Hold starts at day 61" is flagged as model's own reading (not in policy — code confirmed) — good honesty. Times marked "not timed" with relative speed (honest). Grid note says "filled from what each run actually found, not blanket \"right\"". Minor: Job B quotes drop markdown bold markers (meaning unchanged).
+
+- [ ] **Your answer to Rosa is grounded.** **Evidence found:** `NOTES.md` line 8 explains 90 days as a guess with no policy in window that happened to match Appendix A (v3.2, policy line 142), gives the fix, and cites the real before/after test result.
+
+- [ ] **The rule works.** **Evidence found:** rule line in `NOTES.md` line 32 has all three parts. Row 23 (line 27) before/after with policy attached in both chats, rule line only after, question asked plainly — after quoted exact 4.1 lines and named sections 4.2/4.3. Row 24 (line 28) interest question with policy+rule line attached — says policy silent on interest, names sections 2.1/2.4/5.1, quotes exact lines, stops. **Can't tell from the files:** the app's project-instructions settings screen (only you can see it).
 
 ### Submission checklist
 
-- [ ] **`work/field-notes.md`, with every answer and your verdict on each, and its four Spectrum rows (and ChatGPT's answers, if you did the optional part).** Evidence found: 16 rows, all from ChatGPT (for example row 2, line 6, "ChatGPT: instruction 2"), each with a verdict. Evidence missing: the four **Spectrum** rows (see Check it above).
-- [ ] **`work/model-choices.md`, dated, with its Tested section and grid.** Evidence found: line 3, "Date: 29 December 2026"; line 23, "## Tested"; lines 27–44, a 16-row grid. Lead: the grid repeats all 16 log rows rather than one row per run of Job A and Job B, and every Time cell says "not logged" (line 25).
-- [ ] **Checked: every answer marked right or wrong with how you know: the quotes you found in the policy, C001 against your Step 00 total, and the rate against the central bank's own website.** Evidence found for the policy and C001: `work/field-notes.md`, rows 3, 6, 11 and 14–16. Lead: rows 14–16 describe quotes only as "exact quotes from sections 4.1, 4.2, 4.3, 4.4 and 3.5" / "exact quotes from 3.5, 4.1-4.4" (lines 18–20) without showing the quoted words, so check you recorded them word for word somewhere. Can't tell from the files: the SBP website check in row 8.
-- [ ] **Your project instructions have the new line: name the section, quote the exact line, and say so when the files don't cover it.** Can't tell from the files: `NOTES.md`, lines 38 and 40 quote the line and say it was added to a project, but `LESSON-PROGRESS.md`, line 4 says "no project; ordinary chats", and there is no record of the before/after fresh-thread test (see above).
-- [ ] **`NOTES.md`: your answer to Rosa, and how the two apps compared (if you did the optional ChatGPT part).** Evidence found: `NOTES.md`, line 8 (answer to Rosa). Evidence missing: no comparison of Claude and ChatGPT in `NOTES.md`; the optional part asks you to end your reply to Rosa with which app said "I don't know" more readily and which held to the policy on push-back (step README, line 257). All 16 rows of `field-notes.md` are ChatGPT answers.
-- [ ] **`NOTES.md`: your route and your hours in class, at home and in total.** Evidence found: `NOTES.md`, line 3, "Route: Full route"; line 4, "Hours: in class 0 · at home 3 · total 3 (self-directed; about 3 hours in total, with pauses)". Lead: `LESSON-PROGRESS.md`, line 13 says "hours 8" for Step 01; check which number is your real total.
-- [ ] **Check yourself: `NOTES.md` records your score in each exam domain, with the book sections you will re-read for any domain under 70 percent.** Evidence found: `NOTES.md`, lines 16–25 give "Flashcards: 25/25", "Single questions: 6/8", "Cases: 7/12 (Case 1: 3/4, Case 2: 2/4, Case 3: 2/4)", "Total: 38/45", and domain counts "2. Output evaluation and quality control: 2/2" and "3. Capability, model and context selection: 1/1". Evidence missing: the template table at lines 27–34 leaves domains 1, 4, 5 and 6 blank, and there is a duplicate table header at lines 12–13 with prose at lines 14–25 between the `## Check yourself` heading and the table. The code flagged this exception.
-- [ ] **Reflection: `NOTES.md` ends with your three answers, in your own words.** Evidence found: `NOTES.md`, lines 42–46 answer all three prompts. Lead: review whether they say what was specific to step 01 (for example line 44, "I learned what AI actually is", and line 45, "Nothing else was much harder"), rather than describing the step generally.
-- [ ] **Committed and pushed.** Not yet; that is the next action after you decide on the leads above.
+- [ ] **`work/field-notes.md`, with every answer and your verdict on each, and its four Spectrum rows (and ChatGPT's answers, if you did the optional part).** **Evidence found:** 24 rows, 0 blanks, four Spectrum rows (17–20). Both ChatGPT and Claude runs are logged and labelled.
+- [ ] **`work/model-choices.md`, dated, with its Tested section and grid.** **Evidence found:** dated 29 Dec 2026, 5 picks with reasons, Tested grid (17 rows) split per run, closing answers in your words.
+- [ ] **Checked: every answer marked right or wrong with how you know: the quotes you found in the policy, C001 against your Step 00 total, and the rate against the central bank's own website.** **Evidence found:** C001 10,211.79 confirmed by code + Step 00; policy fragments/quotes checked (row 3 honest about fragments); SBP quote recorded. **Can't tell from the files:** you opened the SBP page.
+- [ ] **Your project instructions have the new line: name the section, quote the exact line, and say so when the files don't cover it.** **Evidence found:** `NOTES.md` line 32 + before/after test (row 23). **Can't tell from the files:** app settings screen.
+- [ ] **`NOTES.md`: your answer to Rosa, and how the two apps compared (if you did the optional ChatGPT part).** **Evidence found:** Rosa answer grounded (line 8). Optional side-by-side comparison sentence is only owed if you did the optional repeat (`README.md` line 257); if you didn't, no action needed.
+- [ ] **`NOTES.md`: your route and your hours in class, at home and in total.** **Evidence found:** line 3 `Route: Full route`, line 4 hours in class 0 · at home 3 · total 3.
+- [ ] **Check yourself: ... score in each exam domain, with the book sections you will re-read for any domain under 70 percent.** **Evidence found:** scores recorded (25/25, 6/8, 7/12, 38/45; cases 3/4, 2/4, 2/4). Re-read sections named for D1/D4/D5/D6; D2/D3 None. Case 2 & 3 are 50.0% (under 70%) — re-read sections given. "Not shown on the page" kept honestly for D1/D4/D5/D6 (do not invent scores).
+- [ ] **Reflection: `NOTES.md` ends with your three answers, in your own words.** **Evidence found:** lines 38–40, specific to step 1 (prediction/90-days guess, context window, tool for sums; time/verifying; read README chapters for exam).
+- [ ] **Committed and pushed.** **Not done yet (I won't do it for you).** `git status` shows Step 01 work/checker files modified/untracked, `LESSON-PROGRESS.md` modified, and `step-00-readiness-check/work/` untracked.
 
-### Nothing extra
+### Nothing extra (outside this step's folder)
 
-`git status` also shows `LESSON-PROGRESS.md` modified (the teacher's bookmark, expected) and an untracked `.kilo/` folder. In GitHub Desktop's **Changes**, check that `.kilo/` is not included in your commit.
+- **`step-00-readiness-check/work/`** untracked — keep out of the Step 01 commit (or commit separately for Step 00). Keep it item says "Only files in this step's folder should have changed."
+- **`LESSON-PROGRESS.md`** modified — teacher bookmark, not graded evidence; include only if you want it.
+- I did **not** edit `field-notes.md`, `model-choices.md`, or `NOTES.md`, and I did not commit/push anything.
 
-## 3. Not checked
+## Not checked
 
-- The SBP Monetary Policy Statement of 14 December 2026 and the quoted sentence (outside the folder).
-- Whether the suggested project-instruction line is actually saved in your app's project instructions, and the before/after fresh-thread replies (outside the folder).
-- Which Claude/ChatGPT model names and effort settings your apps showed, and the run times (not logged in `field-notes.md`).
+- Your actual Claude/ChatGPT chat histories (I can only read what you logged).
+- SBP page on sbp.org.pk (outside repo).
+- Your app's project-instructions settings screen (outside repo).
+- Token counts 19/21 on the OpenAI tokenizer page (external).
 
-## 4. Your decisions
+## Your decisions
 
-- [ ] Fill in the four blank exam-domain rows in `NOTES.md`'s Check yourself table (and remove the duplicate header / tidy the prose so the table matches `docs/notes-template.md`), in your own words and from your own scores.
-- [ ] Decide whether to add the four **Spectrum** rows to `work/field-notes.md` (instruction 7a and the Check it list ask for them), writing your own placement of both tasks for each property.
-- [ ] Check the missing third Retry version in instruction 2, the model/effort/time details for the instruction 9 runs, and Job B's exact policy quotes; log what you find in `work/field-notes.md` and `work/model-choices.md`.
-- [ ] Check the conflicting hours (3 in `NOTES.md` vs 8 in `LESSON-PROGRESS.md`) and the conflicting project setup ("created a project" in `NOTES.md` vs "no project" in `LESSON-PROGRESS.md`).
-- [ ] Decide whether to add the optional ChatGPT/Claude comparison to your reply to Rosa, and whether to make the Reflection lines more specific to step 01.
-- [ ] In GitHub Desktop, review **Changes** so `.kilo/` is not committed, then commit and push when you are ready.
+- [ ] **Quick sanity-check (optional):** confirm the Job B quotes (rows 14–16) and row 23/24 replies match your real chats.
+- [ ] **Optional repeat only:** if you did the optional second-app side-by-side repeat, add the one comparison sentence (`README.md` line 257). If not, nothing owed.
+- [ ] **Commit and push in GitHub Desktop yourself.** Read **Changes**, stage only `step-01-what-ai-actually-is/` files for this Step 01 commit (leave `step-00-readiness-check/work/` out; `LESSON-PROGRESS.md` optional). Commit message `step-01: where answers come from`, then **Push origin**. No Step 01 tag (milestone-1-done comes at Step 09).

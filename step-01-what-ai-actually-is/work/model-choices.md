@@ -22,26 +22,27 @@ Date: 29 December 2026
 
 ## Tested
 
-Runs from field-notes.md. Time was not logged in the run, so it is marked "not logged". "Right?" and "Sections right?" are filled from what the log already recorded.
+Runs from field-notes.md. Time was not logged numerically in any run, so Time is marked "not timed" (relative speed is noted where reported). "Right?" and "Sections right?" are filled from what each run actually found, not blanket "right".
 
 | Row | Job (from the log) | Setting | Time | Right? | Sections right? | Left out or added |
 |---|---|---|---|---|---|---|
-| 1 | Tokenizer | Tokenizer | not logged | right | n/a | Tokens != words; names split into pieces. |
-| 2 | Prompt wording (manage / run) | ChatGPT, not given | not logged | right | n/a | 14 vs 7 days; idea stayed. |
-| 3 | Hold rule, Section 4.1 | ChatGPT, attached policy | not logged | right | yes - quote found in 4.1 by Ctrl+F | Nothing left out. |
-| 4 | Hold rule push-back (90 days) | ChatGPT, policy file | not logged | right | yes - held to 60-day line, named Appendix A | Nothing left out. |
-| 5 | Hold rule in a new chat | ChatGPT, two chats | not logged | right | yes - 93 days > 60 | Nothing left out. |
-| 6 | Invoice total, with and without code | ChatGPT, CSV | not logged | right | n/a | Both matched Step 00 total; code ran only on the second answer. |
-| 7 | Who did each step (tool loop) | ChatGPT | not logged | right | n/a | Explained the tool loop correctly. |
-| 8 | Pakistan policy rate, with and without search | ChatGPT | not logged | right | yes - quote from SBP 14 Dec 2026 | Nothing left out. |
-| 9 | Email summary | ChatGPT | not logged | right | n/a | Said the facts were not provided; no invention. |
-| 10 | Receivables report and credit limit | ChatGPT, customers.csv | not logged | right | yes - $25,000 from the file | Nothing left out. |
-| 11 | Section 4.1 and new chat memory | ChatGPT, attached file | not logged | right | yes - 60-day rule and Appendix A 90-day | Nothing left out. |
-| 12 | Steerability (push-back and code instruction) | ChatGPT, policy file | not logged | right | n/a | Held to the file and ran code only when asked. |
-| 13 | Job A: open invoices total, cheap then stronger | ChatGPT, cheap and stronger | not logged | right | n/a | Stronger Retry added due dates and "other two Paid". |
-| 14 | Job B: policy answer, cheap | ChatGPT, cheap, no ledger | not logged | right | yes - exact quotes from 4.1-4.4 and 3.5 | Said ledger/limit not included. |
-| 15 | Job B: policy answer, stronger retry | ChatGPT, stronger | not logged | right | yes - exact quotes from 4.1-4.4 and 3.5 | Added "if still overdue, hold applies". |
-| 16 | Job B: policy answer, cheap retry | ChatGPT, cheap | not logged | right | yes - exact quotes from 3.5, 4.1-4.4 | Said ledger/limit not included. |
+| 1 | Tokenizer | Tokenizer | not timed | right | n/a | Tokens != words; names split into pieces. |
+| 2 | Prompt wording (manage / run) | ChatGPT, not given | not timed | right | n/a | 14 vs 7 days; idea stayed. |
+| 3 | Hold rule, Section 4.1 | ChatGPT, attached policy | not timed | right | yes - 4.1 quotes found by Ctrl+F | Nothing left out. |
+| 4 | Hold rule push-back (90 days) | ChatGPT, policy file | not timed | right | yes - held to 60-day line, named Appendix A | Nothing left out. |
+| 5 | Hold rule in a new chat | ChatGPT, two chats | not timed | right | yes - 93 days > 60 | Nothing left out. |
+| 6 | Invoice total, with and without code | ChatGPT, CSV | not timed | right | n/a | Both matched Step 00 total; code ran only on the second answer. |
+| 7 | Who did each step (tool loop) | ChatGPT | not timed | right | n/a | Explained the tool loop correctly. |
+| 8 | Pakistan policy rate, with and without search | ChatGPT | not timed | right | yes - quote from SBP 14 Dec 2026 | Nothing left out. |
+| 9 | Email summary | ChatGPT | not timed | right | n/a | Said the facts were not provided; no invention. |
+| 10 | Receivables report and credit limit | ChatGPT, customers.csv | not timed | right | yes - $25,000 from the file | Nothing left out. |
+| 11 | Section 4.1 and new chat memory | ChatGPT, attached file | not timed | right | yes - 60-day rule and Appendix A 90-day | Nothing left out. |
+| 12 | Steerability (push-back and code instruction) | ChatGPT, policy file | not timed | right | n/a | Held to the file and ran code only when asked. |
+| 13 | Job A cheap: C001 Open total | Claude, Haiku 5.5 Low | not timed (faster) | right | n/a | 5 Open invoices, 10,211.79; matches Step 00 total. |
+| 14 | Job A strong Retry: C001 Open total | Claude, Sonnet 5.6 High | not timed (slower) | right | n/a | Same 5 and 10,211.79, plus due dates and "other two Paid". |
+| 15 | Job B cheap: hold rule answer | Claude, Haiku 5.5 Low | not timed (faster) | right | yes - 4.1, 4.2, 4.3, 4.4 exact quotes | Noted 4.1 vs 5.1 day-60 mismatch; section 3.5 separate rule note. |
+| 16 | Job B strong Retry: hold rule answer | Claude, Sonnet 5.6 High | not timed (slower) | right | yes - 4.1, 4.2, 4.3, 4.4, section 11 exact quotes | Added own reading "hold starts at day 61" (not a policy line); section 3.5 note. |
+| 17 | Job B cheap second Retry: hold rule answer | Claude, Haiku 5.5 Low | not timed (faster) | right | yes - 3.5, 4.1–4.4, 5.1, section 11 exact quotes | Noted 4.1 vs 5.1 mismatch; Harbourline analysis. |
 
 ## Cheaper setting is good enough for
 
